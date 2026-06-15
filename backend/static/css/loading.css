@@ -1,0 +1,51 @@
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 5, 15, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.glow-ring {
+    width: 80px;
+    height: 80px;
+    border: 4px solid transparent;
+    border-top-color: var(--sci-fi-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite, glow-pulse 2s ease-in-out infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px var(--sci-fi-cyan);
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--sci-fi-cyan);
+    }
+}
+
+#loading-overlay p {
+    font-family: inherit;
+    color: var(--sci-fi-cyan);
+    letter-spacing: 2px;
+    margin: 0;
+}

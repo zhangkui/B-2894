@@ -1,0 +1,39 @@
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.menu-item {
+    border-bottom: 1px solid rgba(0, 136, 255, 0.1);
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.menu-link:hover,
+.menu-item.active>.menu-link {
+    background: rgba(0, 136, 255, 0.1);
+    color: var(--sci-fi-cyan);
+    border-left: 4px solid var(--sci-fi-cyan);
+    padding-left: 21px;
+}
+
+.sub-menu {
+    list-style: none;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.sub-menu .menu-link {
+    padding-left: 45px;
+    font-size: 14px;
+}

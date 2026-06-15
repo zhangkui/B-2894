@@ -1,0 +1,40 @@
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--sci-fi-cyan);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 30, 60, 0.5);
+    border: 1px solid var(--border-color);
+    color: white;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: 0.3s;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 10px var(--glow-blue);
+}
+
+.captcha-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.captcha-img {
+    height: 45px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}

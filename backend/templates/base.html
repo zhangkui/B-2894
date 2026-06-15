@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-hans">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - 第六师兵团库房管理系统</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/loading.css' %}">
+    <link rel="stylesheet" href="{% static 'css/notify.css' %}">
+    <link rel="stylesheet" href="{% static 'css/buttons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="sci-fi-theme">
+    <div id="loading-overlay" class="hidden">
+        <div class="loader-content">
+            <div class="glow-ring"></div>
+            <p>系统载入中...</p>
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+    <div class="main-layout">
+        <header class="top-bar">
+            <div class="logo">
+                <span class="glitch" data-text="SYSTEM">兵团库房管理系统</span>
+            </div>
+            <div class="user-info">
+                <span>欢迎, {{ user.username }}</span>
+                <button id="logout-btn" class="btn btn-outline">退出系统</button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <aside class="sidebar">
+                <nav id="main-menu"></nav>
+            </aside>
+            <main class="content-area" id="main-content-wrapper">
+                <div id="ajax-content">
+                    <div class="page-header">
+                        <h1 id="page-title-text">{% block page_title %}{{ title }}{% endblock %}</h1>
+                    </div>
+                    <div class="page-content">
+                        {% block content %}{% endblock %}
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    {% else %}
+    {% block login_content %}{% endblock %}
+    {% endif %}
+
+    <div id="notify-container"></div>
+
+    <script src="{% static 'js/loading.js' %}"></script>
+    <script src="{% static 'js/notify.js' %}"></script>
+    <script src="{% static 'js/forms.js' %}"></script>
+    <script src="{% static 'js/menu.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+
+    {% if user.is_authenticated %}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuData = [
+                { id: 'dashboard', name: '仪表盘', url: '/xxxxx/menu/dashboard/' },
+                { id: 'goods-storage', name: '货物入库', url: '/xxxxx/menu/goods-storage/' },
+                {
+                    id: 'category-management', name: '类型管理', url: '#', children: [
+                        { id: 'unit-management', name: '单位管理', url: '/xxxxx/menu/unit-management/' },
+                        { id: 'category', name: '品类管理', url: '/xxxxx/menu/category/' },
+                        { id: 'variety', name: '品种管理', url: '/xxxxx/menu/variety/' }
+                    ]
+                },
+                { id: 'query-export', name: '查询导出', url: '/xxxxx/menu/query-export/' },
+                { id: 'daily-report', name: '每日报表', url: '/xxxxx/menu/daily-report/' },
+                { id: 'warning', name: '预警', url: '/xxxxx/menu/warning/' },
+                { id: 'approval-area', name: '审批区域', url: '/xxxxx/menu/approval-area/' },
+                {
+                    id: 'personnel-management', name: '人员管理', url: '#', children: [
+                        { id: 'attendance-management', name: '考勤人员管理', url: '/xxxxx/menu/attendance-management/' },
+                        { id: 'outbound-staff', name: '出库人员管理', url: '/xxxxx/menu/outbound-staff/' }
+                    ]
+                }
+            ];
+
+            if (window.MenuModule) {
+                window.MenuModule.init('main-menu', menuData, '{{ page_name }}');
+            }
+
+            window.onpopstate = (e) => {
+                if (e.state && e.state.page) {
+                    window.MenuModule.loadPage(window.location.pathname, e.state.page, false);
+                }
+            };
+
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    if (window.NotifyModule) {
+                        window.NotifyModule.confirm('确定要退出系统吗？', () => {
+                            window.location.href = '/xxxxx/logout/';
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+    {% endif %}
+</body>
+
+</html>
